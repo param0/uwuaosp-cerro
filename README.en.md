@@ -6,9 +6,6 @@ Unofficial [uwuAOSP](https://github.com/uwuAOSP) (Android 17) build for the nubi
 
 [Русский](README.md) · **English** · [Download](https://github.com/param0/uwuaosp-cerro/releases/latest)
 
-> [!WARNING]
-> This build is **unofficial** and not supported by the uwuAOSP team. **It has not been tested on a phone yet.** Back up your data; whoever flashes it owns the consequences.
-
 ### What's inside
 
 - **uwuAOSP 17.0.203**, Android 17, security patch `2026-12-01`, `userdebug`, GApps included in the ROM.
