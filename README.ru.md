@@ -4,13 +4,13 @@
 
 Неофициальная сборка uwuAOSP 17.0.203 (Android 17, ядро 6.1.173, патч безопасности 2026-12-01, GApps в комплекте) для nubia Z60 Ultra (NX721J / cerro) с автоустановщиком в браузере и воспроизводимым скриптом сборки.
 
-**[Скачать релиз](../../releases/latest)** &nbsp;·&nbsp; **[Попробовать установщик в браузере](https://param0.github.io/uwuaosp-cerro/?lang=ru#install)** &nbsp;·&nbsp; [Страница проекта](https://param0.github.io/uwuaosp-cerro/?lang=ru) &nbsp;·&nbsp; [In English](README.md)
+**[Скачать релиз](../../releases/latest)** &nbsp;·&nbsp; **[Прошить прямо из браузера](https://param0.github.io/uwuaosp-cerro/flash/)** &nbsp;·&nbsp; **[Попробовать установщик в браузере](https://param0.github.io/uwuaosp-cerro/?lang=ru#install)** &nbsp;·&nbsp; [Страница проекта](https://param0.github.io/uwuaosp-cerro/?lang=ru) &nbsp;·&nbsp; [In English](README.md)
 
 ## Что работает
 
 <a href="https://param0.github.io/uwuaosp-cerro/?lang=ru#works"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-ru-dark.svg"><img src="assets/status-ru-light.svg" width="100%" alt="uwuAOSP 17 для nubia Z60 Ultra"></picture></a>
 
-Синяя плитка работает, с рамкой — частично, серая — пока нет. На [странице проекта](https://param0.github.io/uwuaosp-cerro/?lang=ru#works) плитки можно нажимать, а ниже те же подробности списком:
+Яркая плитка работает, с рамкой — частично, серая — пока нет. На [странице проекта](https://param0.github.io/uwuaosp-cerro/?lang=ru#works) плитки можно нажимать, а ниже те же подробности списком:
 
 <details>
 <summary><b>Подробный список возможностей</b></summary>
@@ -28,6 +28,11 @@
 </details>
 
 ## Установка через браузер (Windows / Linux / macOS)
+
+Есть два способа, оба с проверкой контрольной суммы:
+
+- **[Из браузера](https://param0.github.io/uwuaosp-cerro/flash/)**: Chrome, Edge или Opera, программы ставить не нужно. Телефон в ADB Sideload, подходят части `part-*` или уже склеенный архив. Скачивает файлы сам браузер по кнопкам на странице.
+- **Автоустановщик на компьютере** ниже: сам скачивает релиз, `adb` и `fastboot`, склеивает части. Принимает и ваши файлы.
 
 Автоустановщик в браузере сам скачает части архива, склеит их, сверит SHA-256 и прошьёт uwuAOSP через adb sideload.
 

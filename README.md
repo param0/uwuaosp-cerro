@@ -4,7 +4,7 @@
 
 Unofficial uwuAOSP 17.0.203 (Android 17, kernel 6.1.173, 2026-12-01 security patch, GApps included) for nubia Z60 Ultra (NX721J / cerro) with a browser auto-installer and reproducible build script.
 
-**[Download release](../../releases/latest)** &nbsp;·&nbsp; **[Try the installer in your browser](https://param0.github.io/uwuaosp-cerro/?lang=en#install)** &nbsp;·&nbsp; [Project page](https://param0.github.io/uwuaosp-cerro/?lang=en) &nbsp;·&nbsp; [По-русски](README.ru.md)
+**[Download release](../../releases/latest)** &nbsp;·&nbsp; **[Flash right from the browser](https://param0.github.io/uwuaosp-cerro/flash/)** &nbsp;·&nbsp; **[Try the installer in your browser](https://param0.github.io/uwuaosp-cerro/?lang=en#install)** &nbsp;·&nbsp; [Project page](https://param0.github.io/uwuaosp-cerro/?lang=en) &nbsp;·&nbsp; [По-русски](README.ru.md)
 
 ## What works
 
@@ -28,6 +28,11 @@ A blue tile works, an outlined one works partly, a grey one is not supported yet
 </details>
 
 ## Browser-based auto-installer (Windows / Linux / macOS)
+
+There are two ways, both verify the checksum:
+
+- **[From the browser](https://param0.github.io/uwuaosp-cerro/flash/)**: Chrome, Edge or Opera, no programs to install. Put the phone into ADB Sideload and pick the `part-*` files or an already joined archive. The browser itself downloads the files with the buttons on the page.
+- **The auto-installer on a computer** below: downloads the release, `adb` and `fastboot` and joins the parts. Your own files work too.
 
 The browser auto-installer downloads all parts, rejoins them, checks SHA-256 and flashes uwuAOSP over adb sideload automatically.
 
