@@ -1,48 +1,97 @@
-# uwuAOSP 17 · nubia Z60 Ultra (NX721J / cerro)
+<a href="https://param0.github.io/uwuaosp-cerro/?lang=en"><img src="assets/banner.jpg" width="100%" alt="uwuAOSP 17 for nubia Z60 Ultra"></a>
 
-![uwuAOSP 17 для nubia Z60 Ultra, рисованный баннер](banner.jpg)
+# uwuAOSP 17 for nubia Z60 Ultra
 
-Неофициальная сборка [uwuAOSP](https://github.com/uwuAOSP) (Android 17) для nubia Z60 Ultra: скрипт сборки и готовые OTA.
+Unofficial uwuAOSP 17.0.203 (Android 17, kernel 6.1.173, 2026-12-01 security patch, GApps included) for nubia Z60 Ultra (NX721J / cerro) with a browser auto-installer and reproducible build script.
 
-**Русский** · [English](README.en.md) · [Скачать релиз](https://github.com/param0/uwuaosp-cerro/releases/latest)
+**[Download release](../../releases/latest)** &nbsp;·&nbsp; **[Try the installer in your browser](https://param0.github.io/uwuaosp-cerro/?lang=en#install)** &nbsp;·&nbsp; [Project page](https://param0.github.io/uwuaosp-cerro/?lang=en) &nbsp;·&nbsp; [По-русски](README.ru.md)
 
-### Что внутри
+## What works
 
-- **uwuAOSP 17.0.203**, Android 17, патч безопасности `2026-12-01`, `userdebug`, GApps в составе прошивки.
-- Деревья устройства, ядро, NubiaParts и Dolby из `Evolution-X-Devices` (ветка `cnb`), блобы `nukisystems`.
-- Ядро `6.1.173-gce0a3f083710`.
-- Правки дерева по образцу [Project Infinity X для cerro](https://github.com/param0/infinity-x-cerro) и три новые: профиль памяти Dalvik, модуль `libtensorflowlite_gpu_jni` для камеры и передача платформы в сборку модулей ядра.
+<a href="https://param0.github.io/uwuaosp-cerro/?lang=en#works"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-en-dark.svg"><img src="assets/status-en-light.svg" width="100%" alt="uwuAOSP 17 for nubia Z60 Ultra"></picture></a>
 
-### Установка
+A blue tile works, an outlined one works partly, a grey one is not supported yet. On the [project page](https://param0.github.io/uwuaosp-cerro/?lang=en#works) the tiles are clickable; the same details are listed below:
 
-Нужен разблокированный загрузчик. Скачайте **все** части и `SHA256SUMS` в одну папку. При переходе с другой прошивки нужен **Format data**: он стирает все данные, включая внутреннюю память.
+<details>
+<summary><b>Detailed feature list</b></summary>
+<br>
 
-**Linux / macOS, скриптом из репозитория:** `bash flash-ota.sh`
+- **Android 17**. Fresh uwuAOSP 17.0.203 base, 2026-12-01 security patch, GApps included.
+- **Kernel 6.1.173**. Linux 6.1.173 kernel with Evolution-X-Devices (cnb) trees and nukisystems blobs.
+- **Cameras**. Includes libtensorflowlite_gpu_jni fix for camera processing and stability.
+- **Dolby Atmos**. Stereo speakers, Dolby Atmos and NubiaParts out of the box.
+- **120 Hz OLED**. Tuned Dalvik memory profile, smooth 120 Hz OLED and under-display fingerprint.
+- **Wi-Fi 7, 5G, BT**. Full Wi-Fi 7, 5G/LTE, Bluetooth and NFC support.
+- **Full release**. Release includes OTA zip, boot.img, dtbo.img, init_boot.img, recovery.img and SHA256SUMS.
+- **Build script**. All tree fixes documented inline inside build-uwu-cerro.sh.
 
-**Вручную (Linux / macOS):**
+</details>
 
-```bash
-cat uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip.part-* > uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip
-sha256sum --ignore-missing -c SHA256SUMS
-adb reboot sideload-auto-reboot
-adb sideload uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip
+## Browser-based auto-installer (Windows / Linux / macOS)
+
+The browser auto-installer downloads all parts, rejoins them, checks SHA-256 and flashes uwuAOSP over adb sideload automatically.
+
+1. Download the [repository archive](https://github.com/param0/uwuaosp-cerro/archive/refs/heads/main.zip) and unpack all of it.
+2. Run `install.cmd` on Windows (downloads Python and `adb`/`fastboot` automatically if missing), `./install.sh` on Linux, or `install.command` on macOS.
+3. A step-by-step wizard opens in your browser: it detects the phone, downloads and verifies the latest GitHub release automatically, and runs the installation safely.
+
+1. **Prepare the phone.** Unlock the bootloader and back up your files if switching from another ROM.
+2. **Run the auto-installer.** Unpack the archive and run <code>install.cmd</code> (Windows), <code>./install.sh</code> (Linux) or <code>install.command</code> (macOS).
+3. **Automatic sideload.** The installer downloads and joins the parts, verifies SHA-256 and flashes via <code>adb sideload</code>.
+
+<details>
+<summary><b>Command-line mode (without a browser)</b></summary>
+<br>
+
+```sh
+./install.sh --console
 ```
 
-**Windows**, склейка и сумма:
+Run `./install.sh --help` for all options.
 
-```powershell
-cmd /c "copy /b uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip.part-00+uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip.part-01 uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip"
-certutil -hashfile uwuAOSP-17.0.203-20261227-UNOFFICIAL-cerro.zip SHA256
-```
+</details>
 
-SHA-256 склеенного архива: `9f643345eeba243b761197d0e5d706c28b8d3b4d9c17efeae16a63e56749c0ff`
+<details>
+<summary><b>Build from source & CLI flashing</b></summary>
+<br>
 
-### Сборка из исходников
+Build from source:
 
 ```bash
 bash build-uwu-cerro.sh
 ```
 
-Скрипт рассчитан на контейнер distrobox `rom` и отдельный диск в `~/romdisk` (путь меняется переменной `ROM_DISK`). С нуля нужно около 280 ГБ. Все правки дерева лежат в самом скрипте и описаны в комментариях.
+CLI mode without a browser: `bash flash-ota.sh` or `./install.sh --console`.
+License: [Apache 2.0](LICENSE).
 
-Лицензия: [Apache 2.0](LICENSE).
+</details>
+
+## Questions
+
+<details>
+<summary><b>Do I need to wipe data when installing uwuAOSP?</b></summary>
+<br>
+
+When coming from another ROM, yes (Format Data in Recovery). When updating an existing uwuAOSP install, your data stays.
+
+</details>
+
+<details>
+<summary><b>Do I need to flash GApps separately?</b></summary>
+<br>
+
+No, GApps are already bundled inside the ROM.
+
+</details>
+
+<details>
+<summary><b>How do I build from source?</b></summary>
+<br>
+
+Run <code>bash build-uwu-cerro.sh</code> (needs ~280 GB free space from scratch).
+
+</details>
+
+---
+
+Other nubia Z60 Ultra (`cerro`) projects: [Windows 11](https://github.com/param0/Nubia-Z60-Ultra-Windows) · [Arch Linux ARM](https://github.com/param0/Nubia-Z60-Ultra-ArchLinuxARM) · [UEFI Boot Menu](https://github.com/param0/Nubia-Z60-Ultra-UEFI) · [Infinity X 17](https://github.com/param0/infinity-x-cerro) · [AERA Recovery](https://github.com/param0/aera-cerro-build)
